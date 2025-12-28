@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "556778138196",
+    "firebase_url": "https://moviles3-f5f18-default-rtdb.firebaseio.com",
+    "project_id": "moviles3-f5f18",
+    "storage_bucket": "moviles3-f5f18.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556778138196:android:e1011e81d8eae583249bc1",
+        "android_client_info": {
+          "package_name": "com.example.cineflow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCL995gmaL-13Ap00mJjqIJphRqOKW71Lg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556778138196:android:7b0bcf9fc2ae4a4b249bc1",
+        "android_client_info": {
+          "package_name": "com.example.datos_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCL995gmaL-13Ap00mJjqIJphRqOKW71Lg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
