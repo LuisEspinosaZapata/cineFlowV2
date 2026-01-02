@@ -6,6 +6,10 @@ class MoviesScreen extends StatelessWidget {
   final String genero;
   const MoviesScreen({super.key, required this.genero});
 
+  String capitalizar(String texto) {
+    return texto[0].toUpperCase() + texto.substring(1).toLowerCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     final DatabaseReference ref =
@@ -13,9 +17,9 @@ class MoviesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Películas",
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          "Películas - ${capitalizar(genero)}",
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF312E81),
@@ -35,17 +39,13 @@ class MoviesScreen extends StatelessWidget {
         child: StreamBuilder<DatabaseEvent>(
           stream: ref.onValue,
           builder: (context, snapshot) {
-
-            // ⏳ Cargando
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
                 child: CircularProgressIndicator(color: Colors.white),
               );
             }
 
-            // ❌ Sin datos
             if (!snapshot.hasData ||
-                snapshot.data == null ||
                 snapshot.data!.snapshot.value == null) {
               return const Center(
                 child: Text(
@@ -55,25 +55,18 @@ class MoviesScreen extends StatelessWidget {
               );
             }
 
-            final Object? rawData = snapshot.data!.snapshot.value;
+            final Map data =
+                snapshot.data!.snapshot.value as Map;
 
-            // 🔐 Validación
-            if (rawData is! Map) {
-              return const Center(
-                child: Text(
-                  "Formato de datos inválido",
-                  style: TextStyle(color: Colors.white70),
-                ),
-              );
-            }
-
-            final Map<dynamic, dynamic> data = rawData;
-
-            // ✅ Filtrado por género
-            final List<Map<dynamic, dynamic>> movies = data.values
-                .where((m) => m['genero'] == genero)
-                .map<Map<dynamic, dynamic>>(
-                    (m) => Map<dynamic, dynamic>.from(m))
+            final movies = data.values
+                .where((m) =>
+                    m['genero'] != null &&
+                    m['genero']
+                            .toString()
+                            .toLowerCase()
+                            .trim() ==
+                        genero.toLowerCase().trim())
+                .map<Map>((m) => Map.from(m))
                 .toList();
 
             if (movies.isEmpty) {
@@ -101,24 +94,15 @@ class MoviesScreen extends StatelessWidget {
                       ],
                     ),
                     borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.35),
-                        blurRadius: 10,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
                   ),
                   child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
                     leading: const Icon(
                       Icons.play_circle_fill_rounded,
                       color: Colors.white,
                       size: 38,
                     ),
                     title: Text(
-                      movie['titulo'].toString(),
+                      movie['titulo'],
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -127,22 +111,19 @@ class MoviesScreen extends StatelessWidget {
                     ),
                     subtitle: Text(
                       "Año: ${movie['anio']}",
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                      ),
+                      style: const TextStyle(color: Colors.white70),
                     ),
                     trailing: const Icon(
-                      Icons.arrow_forward_ios_rounded,
+                      Icons.arrow_forward_ios,
                       color: Colors.white,
-                      size: 18,
                     ),
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              PlayerScreen(url: movie['videoUrl']),
+                          builder: (_) => PlayerScreen(
+                            url: movie['videoUrl'],
+                          ),
                         ),
                       );
                     },

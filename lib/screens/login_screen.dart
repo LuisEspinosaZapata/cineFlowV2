@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
+// Screens
 import 'genres_screen.dart';
+import 'genero_admin_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final email = TextEditingController();
-    final pass = TextEditingController();
+    final TextEditingController email = TextEditingController();
+    final TextEditingController pass = TextEditingController();
 
     return Scaffold(
       body: Container(
@@ -29,7 +32,7 @@ class LoginScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Ícono
+                // 🔐 Ícono
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: const BoxDecoration(
@@ -72,15 +75,17 @@ class LoginScreen extends StatelessWidget {
 
                 const SizedBox(height: 40),
 
-                // EMAIL
+                // 📧 EMAIL
                 TextField(
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
                     labelText: "Correo electrónico",
-                    labelStyle: const TextStyle(color: Colors.white70),
-                    prefixIcon: const Icon(Icons.email, color: Colors.white70),
+                    labelStyle:
+                        const TextStyle(color: Colors.white70),
+                    prefixIcon:
+                        const Icon(Icons.email, color: Colors.white70),
                     filled: true,
                     fillColor: Colors.white.withOpacity(0.12),
                     border: OutlineInputBorder(
@@ -92,14 +97,15 @@ class LoginScreen extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
-                // PASSWORD
+                // 🔑 PASSWORD
                 TextField(
                   controller: pass,
                   obscureText: true,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
                     labelText: "Contraseña",
-                    labelStyle: const TextStyle(color: Colors.white70),
+                    labelStyle:
+                        const TextStyle(color: Colors.white70),
                     prefixIcon:
                         const Icon(Icons.lock, color: Colors.white70),
                     filled: true,
@@ -113,7 +119,7 @@ class LoginScreen extends StatelessWidget {
 
                 const SizedBox(height: 35),
 
-                // BOTÓN INGRESAR
+                // 🚀 BOTÓN INGRESAR
                 SizedBox(
                   width: double.infinity,
                   height: 55,
@@ -150,14 +156,32 @@ class LoginScreen extends StatelessWidget {
                             password: pass.text.trim(),
                           );
 
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const GenresScreen(),
-                            ),
-                          );
+                          //  ADMIN
+                          if (email.text
+                                  .trim()
+                                  .toLowerCase() ==
+                              "luis@gmail.com") {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const GeneroAdminScreen(),
+                                    
+                              ),
+                            );
+                          } else {
+                            //  USUARIO NORMAL
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const GenresScreen(),
+                              ),
+                            );
+                          }
                         } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(
+                          ScaffoldMessenger.of(context)
+                              .showSnackBar(
                             const SnackBar(
                               content:
                                   Text("Credenciales incorrectas"),

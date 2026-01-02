@@ -34,42 +34,31 @@ class GenresScreen extends StatelessWidget {
         child: StreamBuilder<DatabaseEvent>(
           stream: ref.onValue,
           builder: (context, snapshot) {
-
-            // ⏳ Cargando
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
                 child: CircularProgressIndicator(color: Colors.white),
               );
             }
 
-            // ❌ Sin datos
             if (!snapshot.hasData ||
-                snapshot.data == null ||
                 snapshot.data!.snapshot.value == null) {
               return const Center(
                 child: Text(
                   "No hay géneros registrados",
-                  style: TextStyle(color: Colors.white70, fontSize: 16),
-                ),
-              );
-            }
-
-            // 🔐 Validación de tipo
-            final Object? rawData = snapshot.data!.snapshot.value;
-            if (rawData is! Map) {
-              return const Center(
-                child: Text(
-                  "Formato de datos incorrecto",
                   style: TextStyle(color: Colors.white70),
                 ),
               );
             }
 
-            final Map<dynamic, dynamic> data = rawData;
+            final Map data =
+                snapshot.data!.snapshot.value as Map;
 
             return ListView(
               padding: const EdgeInsets.all(16),
-              children: data.entries.map((e) {
+              children: data.entries.map<Widget>((e) {
+                final String nombreGenero =
+                    e.value["nombre"].toString();
+
                 return Container(
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
@@ -80,24 +69,15 @@ class GenresScreen extends StatelessWidget {
                       ],
                     ),
                     borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.35),
-                        blurRadius: 10,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
                   ),
                   child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 8),
                     leading: const Icon(
                       Icons.local_movies_rounded,
                       color: Colors.white,
-                      size: 32,
+                      size: 30,
                     ),
                     title: Text(
-                      e.value["nombre"].toString(),
+                      nombreGenero.toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -105,16 +85,16 @@ class GenresScreen extends StatelessWidget {
                       ),
                     ),
                     trailing: const Icon(
-                      Icons.arrow_forward_ios_rounded,
+                      Icons.arrow_forward_ios,
                       color: Colors.white,
-                      size: 18,
                     ),
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              MoviesScreen(genero: e.key.toString()),
+                          builder: (_) => MoviesScreen(
+                            genero: nombreGenero,
+                          ),
                         ),
                       );
                     },
